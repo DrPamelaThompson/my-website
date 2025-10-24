@@ -1,0 +1,151 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background: #35424a;
+    color: #ffffff;
+    padding: 10px 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+}
+
+nav {
+    margin: 20px 0;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 15px;
+}
+
+nav a:hover {
+    background: #e8491d;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+}
+
+footer {
+    background: #35424a;
+    color: #ffffff;
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Responsive nav: checkbox toggle + hamburger/x icon for small screens */
+
+/* The HTML should include a hidden checkbox with id="nav-toggle" and a label.nav-toggle:
+   <input id="nav-toggle" type="checkbox" />
+   <label class="nav-toggle" for="nav-toggle" aria-hidden="true"></label>
+   ...nav markup (nav > .nav-list)...
+*/
+
+/* hide the checkbox itself */
+#nav-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* toggle button (icon) - hidden on large screens */
+.nav-toggle {
+    display: none;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+/* small-screen rules */
+@media (max-width: 520px) {
+    /* show the toggle button */
+    .nav-toggle {
+        display: inline-block;
+        position: absolute;
+        top: 12px;
+        right: 18px;
+    }
+
+    /* hide the normal nav list by default and prepare a dropdown panel */
+    nav {
+        position: relative;
+    }
+
+    nav .nav-list {
+        display: none; /* hidden until checkbox is checked */
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        padding: 8px;
+        background: #35424a; /* match header background for contrast */
+        border-radius: 6px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        position: absolute;
+        top: 48px;
+        right: 12px;
+        min-width: 160px;
+        z-index: 30;
+    }
+
+    nav .nav-list li {
+        margin: 0;
+    }
+
+    nav .nav-list a {
+        display: block;
+        padding: 8px 12px;
+        color: #fff;
+    }
+
+    nav .nav-list a:hover {
+        background: rgba(232,73,29,0.12);
+    }
+
+    /* When the checkbox is checked, reveal the nav list.
+       Support both sibling (~) and adjacent (+) structures so HTML can place the input and label
+       either directly before the nav or elsewhere in the header as long as it's a sibling. */
+    #nav-toggle:checked ~ nav .nav-list,
+    #nav-toggle:checked + .nav-toggle + nav .nav-list {
+        display: flex;
+    }
+
+    /* show hamburger by default via label pseudo-element */
+    .nav-toggle::before {
+        content: "☰";
+        display: inline-block;
+        font-size: 1.4rem;
+        line-height: 1;
+    }
+
+    /* swap to an "x" when checked; adjacent selector used for the label immediately following the checkbox */
+    #nav-toggle:checked + .nav-toggle::before,
+    /* and general sibling when label comes after checkbox but nav is elsewhere */
+    #nav-toggle:checked ~ .nav-toggle::before {
+        content: "✕";
+    }
+
+    /* ensure the active link styling remains visible on dark panel */
+    nav .nav-list a[aria-current="page"] {
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        font-weight: 700;
+    }
+}
